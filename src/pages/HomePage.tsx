@@ -3,7 +3,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, X } from 'lucide-
 import { MaterialsShowcase } from '../components/MaterialsShowcase';
 import { ProjectCard, ProjectLightbox } from '../components/ProjectLightbox';
 import { formatWhatsAppUrl } from '../components/WhatsAppWidget';
-import { CONCEPT_IMAGES, WHY_REFLECTION_BENEFITS } from '../data/defaults';
+import { CONCEPT_IMAGES, IIT_KANPUR_PROJECT, WHY_REFLECTION_BENEFITS } from '../data/defaults';
 import { useShowroom } from '../context/ShowroomContext';
 import type { PageRoute, ProjectRecord } from '../types';
 
@@ -681,7 +681,70 @@ export function HomePage({ onNavigate, onSelectInteriorForEnquiry }: HomePagePro
             </div>
           </div>
 
-          {featuredProjects.length > 0 ? (
+          {/* Prestigious Institutional Commission: IIT Kanpur */}
+          <article className="group border border-[#DCD3C5] bg-white grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-hidden transition-all duration-500 hover:border-[#B89B68] hover:shadow-[0_18px_44px_-22px_rgba(32,33,31,0.22)] mb-10">
+            <div
+              onClick={() => setActiveProject(IIT_KANPUR_PROJECT)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveProject(IIT_KANPUR_PROJECT);
+                }
+              }}
+              aria-label="Inspect IIT Kanpur institutional conference suite photograph"
+              className="lg:col-span-5 relative bg-[#20211F] aspect-[4/3] lg:aspect-auto lg:min-h-[420px] max-h-[500px] overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B89B68]"
+            >
+              <img
+                src={IIT_KANPUR_PROJECT.imageUrls[0]}
+                alt="Completed institutional conference suite at IIT Kanpur featuring a monolithic white U-shaped table, fluted warm-wood accent wall, and dark walnut wall cladding"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#20211F]/75 to-transparent" />
+              <span className="pointer-events-none absolute bottom-3 left-4 text-[10px] uppercase tracking-[0.2em] text-[#E8D7B9]">
+                IIT Kanpur · Authentic Installation
+              </span>
+            </div>
+
+            <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <p className="text-xs uppercase tracking-[0.2em] text-[#967741]">
+                  Prestigious Institutional Commission
+                </p>
+                <h3 className="font-serif text-2xl sm:text-4xl text-[#20211F] leading-tight transition-colors duration-300 group-hover:text-[#967741]">
+                  Honoured to have worked at IIT Kanpur.
+                </h3>
+                <p className="text-sm sm:text-base text-[#20211F]/78 leading-relaxed max-w-2xl">
+                  {IIT_KANPUR_PROJECT.description}
+                </p>
+                <p className="text-xs uppercase tracking-[0.15em] text-[#20211F]/60 pt-2 border-t border-[#DCD3C5]/80">
+                  Materials: Monolithic White Solid Surface · Fluted Warm-Wood · Dark Walnut
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(IIT_KANPUR_PROJECT)}
+                  className="px-6 py-3.5 bg-[#20211F] text-[#F5F2EC] text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#B89B68] hover:text-[#20211F] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 text-center"
+                >
+                  View Photograph
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/our-projects')}
+                  className="group/btn px-6 py-3.5 border border-[#20211F]/30 text-[#20211F] text-xs uppercase tracking-[0.16em] hover:bg-[#20211F] hover:text-[#F5F2EC] hover:border-[#20211F] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 inline-flex items-center gap-2"
+                >
+                  Open Our Projects{' '}
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                </button>
+              </div>
+            </div>
+          </article>
+
+          {featuredProjects.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {featuredProjects.map((project) => (
                 <ProjectCard
@@ -690,39 +753,6 @@ export function HomePage({ onNavigate, onSelectInteriorForEnquiry }: HomePagePro
                   onSelect={(item) => setActiveProject(item)}
                 />
               ))}
-            </div>
-          ) : (
-            <div className="border border-[#DCD3C5] bg-white p-10 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-8 space-y-4">
-                <p className="text-xs uppercase tracking-[0.18em] text-[#967741]">
-                  Verified Showroom Portfolio
-                </p>
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#20211F]">
-                  Genuine installation photography is curated directly by our Kanpur showroom.
-                </h3>
-                <p className="text-sm text-[#20211F]/75 leading-relaxed max-w-2xl">
-                  To uphold complete transparency, REFLECTION never displays computer-generated
-                  concept images as completed customer homes. Visit our showroom to explore
-                  full-scale modular kitchen displays in person, or upload documented project
-                  photographs via the Showroom Admin portal.
-                </p>
-              </div>
-              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/contact-us', 'enquiry-form')}
-                  className="px-6 py-4 bg-[#20211F] text-[#F5F2EC] text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#B89B68] hover:text-[#20211F] transition-colors text-center"
-                >
-                  Schedule Showroom Visit
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/our-projects')}
-                  className="px-6 py-4 border border-[#20211F]/30 text-[#20211F] text-xs uppercase tracking-[0.16em] hover:border-[#20211F] transition-colors text-center"
-                >
-                  Open Projects Page
-                </button>
-              </div>
             </div>
           )}
         </div>

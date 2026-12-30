@@ -1,3 +1,4 @@
+import { StudioHighlightsStrip } from '../components/StudioHighlightsStrip';
 import { WHY_REFLECTION_BENEFITS } from '../data/defaults';
 import { useShowroom } from '../context/ShowroomContext';
 import type { PageRoute } from '../types';
@@ -41,21 +42,21 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section className="py-16 sm:py-24 border-b border-[#DCD3C5]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           <div className="lg:col-span-6 space-y-6 flex flex-col justify-center">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#967741]">
+            <p className="text-xs uppercase tracking-[0.22em] text-[#967741] animate-editorial-in">
               About REFLECTION · Kanpur, Uttar Pradesh
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#20211F] leading-[1.08]">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#20211F] leading-[1.08] animate-editorial-in-delay-1">
               {siteSettings.brandTagline}
             </h1>
-            <p className="text-base sm:text-lg text-[#20211F]/80 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#20211F]/80 leading-relaxed animate-editorial-in-delay-2">
               {siteSettings.introBody}
             </p>
-            <p className="text-sm text-[#20211F]/75 leading-relaxed">
+            <p className="text-sm text-[#20211F]/75 leading-relaxed animate-editorial-in-delay-2">
               Serving homeowners, architects, and interior designers across Kanpur and surrounding
               regions, REFLECTION focuses on calm proportions, practical ergonomics, and curated
               finishes across modular kitchens, accessories, and bespoke wardrobes.
             </p>
-            <div className="pt-2">
+            <div className="pt-2 animate-editorial-in-delay-2">
               <button
                 type="button"
                 onClick={() => onNavigate('/contact-us', 'enquiry-form')}
@@ -66,7 +67,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </div>
           </div>
 
-          <div className="group lg:col-span-6 relative min-h-[360px] lg:min-h-[480px] overflow-hidden border border-[#DCD3C5] bg-[#DCD3C5]/40 transition-all duration-500 hover:border-[#B89B68] hover:shadow-[0_18px_44px_-22px_rgba(32,33,31,0.3)]">
+          <div className="group lg:col-span-6 relative min-h-[360px] lg:min-h-[480px] overflow-hidden border border-[#DCD3C5] bg-[#DCD3C5]/40 transition-all duration-500 hover:border-[#B89B68] hover:shadow-[0_18px_44px_-22px_rgba(32,33,31,0.3)] animate-editorial-in-delay-1">
             <img
               src="/assets/aistudio/al_f341246d.jpg"
               alt="Warm modern wood and gold-veined marble island kitchen featuring full-height oak cabinetry, built-in ovens, backlit coffee niche, dome pendant lights, and two counter stools"
@@ -80,6 +81,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
         </div>
       </section>
+
+      <StudioHighlightsStrip />
 
       <section className="py-20 sm:py-28 bg-white border-b border-[#DCD3C5]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">

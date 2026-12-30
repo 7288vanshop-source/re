@@ -151,12 +151,12 @@ export function ProjectLightbox({
       aria-label={project.title}
     >
       <div className="bg-[#F5F2EC] text-[#20211F] max-w-5xl w-full max-h-[92vh] overflow-y-auto grid grid-cols-1 lg:grid-cols-12 border border-[#DCD3C5]">
-        <div className="lg:col-span-7 bg-[#20211F] relative aspect-[4/3] lg:aspect-auto lg:min-h-[460px]">
+        <div className="lg:col-span-7 bg-[#20211F] relative flex items-center justify-center min-h-[340px] lg:min-h-[500px] max-h-[82vh]">
           {currentRef ? (
             <ResolvedProjectImage
               imageRef={currentRef}
               alt={`${project.title} photograph ${index + 1}`}
-              className="w-full h-full object-cover"
+              className="w-full h-full max-h-[82vh] object-contain"
             />
           ) : null}
 

@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { ShowroomProvider } from './context/ShowroomContext';
 import { usePageSeo, useRouter } from './hooks/useRouter';
+import { useScrollReveal } from './hooks/useScrollReveal';
 import { AboutPage } from './pages/AboutPage';
 import { AdminPage } from './pages/AdminPage';
 import { ContactPage } from './pages/ContactPage';
@@ -24,6 +25,7 @@ function AppShell() {
   );
 
   usePageSeo(route);
+  useScrollReveal(route);
 
   const renderPage = () => {
     switch (route) {
@@ -75,7 +77,11 @@ function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F2EC] text-[#20211F]">
       <Navbar currentRoute={route} onNavigate={navigate} />
-      <main className="flex-1">{renderPage()}</main>
+      <main className="flex-1">
+        <div key={route} className="page-enter">
+          {renderPage()}
+        </div>
+      </main>
       <Footer onNavigate={navigate} />
       <BackgroundAudio />
       {route !== '/admin' && <WhatsAppWidget onNavigate={navigate} />}

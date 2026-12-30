@@ -1,4 +1,4 @@
-import type { KitchenCategoryRecord, SiteSettingsRecord } from '../types';
+import type { KitchenCategoryRecord, ProjectRecord, SiteSettingsRecord } from '../types';
 
 export const CONCEPT_IMAGES = {
   heroKitchen: '/src/assets/images/hero_luxury_kitchen_1797429121962.jpg',
@@ -365,3 +365,21 @@ export const KITCHEN_TYPE_OPTIONS = [
   'Lounge & Feature Wall',
   'Complete Home Interiors',
 ];
+
+export const IIT_KANPUR_PROJECT: ProjectRecord = {
+  id: 'iit-kanpur-conference-suite',
+  title: 'IIT Kanpur — Institutional Conference Suite',
+  kitchenType: 'Institutional Interiors',
+  designStyle: 'Contemporary Architectural',
+  location: 'IIT Kanpur, Uttar Pradesh',
+  materials: [
+    'Monolithic White Solid Surface',
+    'Fluted Warm-Wood Panelling',
+    'Dark Walnut Perimeter Cladding',
+    'Acoustic Modular Ceiling',
+  ],
+  description:
+    'We are honoured to have executed this bespoke institutional conference interior at the Indian Institute of Technology Kanpur—one of India’s premier centres of engineering, research, and excellence. Featuring a crisp monolithic white U-shaped boardroom table, full-height vertical fluted warm-wood feature panelling, and dark walnut wall cladding, the installation reflects the discipline, finish precision, and reliability that guide every REFLECTION commission.',
+  imageUrls: ['/assets/aistudio/WhatsApp_Image_2026-12-27_at_17.58.16_069e12f2.jpeg'],
+  featured: true,
+};

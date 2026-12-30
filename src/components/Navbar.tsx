@@ -15,12 +15,6 @@ const PRIMARY_NAV_ITEMS: { label: string; route: PageRoute }[] = [
   { label: 'Contact', route: '/contact-us' },
 ];
 
-const MOBILE_EXTRA_ITEMS: { label: string; route: PageRoute }[] = [
-  { label: 'Modular Kitchens', route: '/modular-kitchens' },
-  { label: 'Wardrobes', route: '/wardrobes' },
-  { label: 'Materials & Finishes', route: '/materials-and-finishes' },
-];
-
 const TOP_FLIP_LINES = [
   'REFLECTION · Kanpur, Uttar Pradesh',
   'Where Every Kitchen Becomes a Masterpiece',
@@ -284,7 +278,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             </div>
 
             <nav className="flex flex-col space-y-2">
-              {[...PRIMARY_NAV_ITEMS, ...MOBILE_EXTRA_ITEMS].map((item, idx) => (
+              {PRIMARY_NAV_ITEMS.map((item, idx) => (
                 <a
                   key={item.route}
                   href={item.route}
