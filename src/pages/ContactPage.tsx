@@ -60,7 +60,12 @@ export function ContactPage({ defaultKitchenType }: ContactPageProps) {
                   <Phone className="w-4 h-4 text-[#B89B68] shrink-0 mt-1" />
                   <div>
                     <p className="text-[#F5F2EC] font-medium">Telephone</p>
-                    <p>{siteSettings.phoneDisplay}</p>
+                    <a
+                      href={`tel:+${siteSettings.phoneDisplay.replace(/[^0-9]/g, '')}`}
+                      className="hover:text-[#B89B68] transition-colors duration-200"
+                    >
+                      {siteSettings.phoneDisplay}
+                    </a>
                   </div>
                 </div>
 

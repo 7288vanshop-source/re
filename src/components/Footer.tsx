@@ -113,7 +113,15 @@ export function Footer({ onNavigate }: FooterProps) {
                   <span className="text-[#DCD3C5]/70">{siteSettings.cityRegion}</span>
                 </span>
               </p>
-              <p className="text-xs text-[#DCD3C5]/75">Phone: {siteSettings.phoneDisplay}</p>
+              <p className="text-xs text-[#DCD3C5]/75">
+                Phone:{' '}
+                <a
+                  href={`tel:+${siteSettings.phoneDisplay.replace(/[^0-9]/g, '')}`}
+                  className="text-[#DCD3C5]/90 hover:text-[#B89B68] transition-colors duration-200"
+                >
+                  {siteSettings.phoneDisplay}
+                </a>
+              </p>
               <p className="text-xs text-[#DCD3C5]/75">Email: {siteSettings.emailAddress}</p>
               <p className="text-xs text-[#DCD3C5]/75">Hours: {siteSettings.openingHours}</p>
               <div className="pt-2 flex flex-wrap items-center gap-4">

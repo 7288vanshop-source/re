@@ -134,7 +134,15 @@ export function ShowroomProvider({ children }: { children: React.ReactNode }) {
 
       if (settingsRes.status === 'fulfilled' && settingsRes.value.exists()) {
         const data = settingsRes.value.data() as Partial<SiteSettingsRecord>;
-        setSiteSettings({ ...DEFAULT_SITE_SETTINGS, ...data });
+        const phoneDisplay =
+          !data.phoneDisplay || data.phoneDisplay.toLowerCase().includes('pending configuration')
+            ? DEFAULT_SITE_SETTINGS.phoneDisplay
+            : data.phoneDisplay;
+        const whatsappNumber =
+          !data.whatsappNumber || !data.whatsappNumber.trim()
+            ? DEFAULT_SITE_SETTINGS.whatsappNumber
+            : data.whatsappNumber;
+        setSiteSettings({ ...DEFAULT_SITE_SETTINGS, ...data, phoneDisplay, whatsappNumber });
       }
 
       if (categoriesRes.status === 'fulfilled' && !categoriesRes.value.empty) {
