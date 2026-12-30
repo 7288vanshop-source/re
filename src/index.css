@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-charcoal: #20211F;
+  --color-ivory: #F5F2EC;
+  --color-champagne: #B89B68;
+  --color-beige: #DCD3C5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F5F2EC;
+    color: #20211F;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes subtleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-in {
+  animation: subtleFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-editorial-in-delay-1 {
+  animation: subtleFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.animate-editorial-in-delay-2 {
+  animation: subtleFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+}
+
+@keyframes heroSlideZoom {
+  from {
+    transform: scale(1) translateZ(0);
+  }
+  to {
+    transform: scale(1.08) translateZ(0);
+  }
+}
+
+@keyframes heroWordIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateZ(0);
+  }
+}
+
+.hero-slide-layer {
+  will-change: opacity;
+  transition: opacity 1200ms cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+.hero-slide-zoom-active {
+  will-change: transform;
+  animation: heroSlideZoom 6200ms linear forwards;
+}
+
+.hero-word-enter {
+  display: inline-block;
+  will-change: opacity, transform;
+  animation: heroWordIn 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-word-exit {
+  display: inline-block;
+  will-change: opacity, transform;
+  opacity: 0;
+  transform: translateX(-22px) translateZ(0);
+  transition: opacity 220ms cubic-bezier(0.4, 0, 1, 1), transform 220ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+@keyframes topLineFlipIn {
+  from {
+    opacity: 0;
+    transform: perspective(500px) rotateX(75deg) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(500px) rotateX(0deg) translateY(0);
+  }
+}
+
+.top-line-flip-in {
+  animation: topLineFlipIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center bottom;
+}
+
+.top-line-flip-out {
+  opacity: 0;
+  transform: perspective(500px) rotateX(-75deg) translateY(-6px);
+  transform-origin: center top;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+

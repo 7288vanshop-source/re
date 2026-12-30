@@ -1,0 +1,324 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------------------------------------------------------
+    // Global Hardened Primitives
+    // ---------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedOwner() {
+      return isSignedIn() && request.auth.token.email == '7288vanshop@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedOwner() || (
+        isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // ---------------------------------------------------------
+    // Entity Validation Blueprints
+    // ---------------------------------------------------------
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'displayName', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt'])
+        && isValidString(data.email, 5, 120)
+        && isValidString(data.displayName, 1, 100)
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll([
+          'customerName', 'phone', 'email', 'city', 'kitchenType',
+          'budget', 'preferredDate', 'requirements', 'status',
+          'submissionToken', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'customerName', 'phone', 'email', 'city', 'kitchenType',
+          'budget', 'preferredDate', 'requirements', 'status',
+          'submissionToken', 'createdAt', 'updatedAt'
+        ])
+        && isValidString(data.customerName, 2, 100)
+        && isValidString(data.phone, 8, 20)
+        && data.phone.matches('^[+0-9\\s\\-()]{8,20}$')
+        && data.email is string && data.email.size() <= 120
+        && isValidString(data.city, 2, 80)
+        && isValidString(data.kitchenType, 2, 60)
+        && isValidString(data.budget, 2, 60)
+        && isValidString(data.preferredDate, 4, 30)
+        && data.requirements is string && data.requirements.size() <= 1500
+        && data.status in ['New', 'Contacted', 'Consultation Scheduled', 'Quotation Sent', 'Converted', 'Closed']
+        && isValidString(data.submissionToken, 8, 80)
+        && data.submissionToken.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'title', 'kitchenType', 'designStyle', 'location',
+          'materials', 'description', 'imageUrls', 'featured',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'kitchenType', 'designStyle', 'location',
+          'materials', 'description', 'imageUrls', 'featured',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidString(data.title, 2, 120)
+        && isValidString(data.kitchenType, 2, 60)
+        && isValidString(data.designStyle, 2, 60)
+        && isValidString(data.location, 2, 100)
+        && data.materials is list && data.materials.size() >= 1 && data.materials.size() <= 10
+        && data.materials[0] is string && data.materials[0].size() <= 80
+        && isValidString(data.description, 10, 1500)
+        && data.imageUrls is list && data.imageUrls.size() >= 1 && data.imageUrls.size() <= 6
+        && data.imageUrls[0] is string && data.imageUrls[0].size() <= 500
+        && data.featured is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProjectMedia(data) {
+      return data.keys().hasAll(['projectId', 'fileName', 'mimeType', 'dataUrl', 'uploadedBy', 'createdAt'])
+        && data.keys().hasOnly(['projectId', 'fileName', 'mimeType', 'dataUrl', 'uploadedBy', 'createdAt'])
+        && isValidString(data.projectId, 1, 128)
+        && isValidString(data.fileName, 1, 180)
+        && data.mimeType in ['image/jpeg', 'image/webp', 'image/png']
+        && isValidString(data.dataUrl, 30, 450000)
+        && data.uploadedBy == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll([
+          'customerName', 'location', 'projectType', 'quote',
+          'photoUrl', 'published', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'customerName', 'location', 'projectType', 'quote',
+          'photoUrl', 'published', 'createdAt', 'updatedAt'
+        ])
+        && isValidString(data.customerName, 2, 100)
+        && isValidString(data.location, 2, 80)
+        && isValidString(data.projectType, 2, 80)
+        && isValidString(data.quote, 10, 800)
+        && data.photoUrl is string && data.photoUrl.size() <= 500
+        && data.published is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidKitchenCategory(data) {
+      return data.keys().hasAll([
+          'name', 'slug', 'shortDescription', 'fullDescription',
+          'dimensionsNote', 'imageKey', 'sortOrder', 'isActive', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'slug', 'shortDescription', 'fullDescription',
+          'dimensionsNote', 'imageKey', 'sortOrder', 'isActive', 'updatedAt'
+        ])
+        && isValidString(data.name, 2, 80)
+        && isValidString(data.slug, 2, 80)
+        && data.slug.matches('^[a-z0-9\\-]+$')
+        && isValidString(data.shortDescription, 10, 260)
+        && isValidString(data.fullDescription, 10, 1200)
+        && data.dimensionsNote is string && data.dimensionsNote.size() <= 120
+        && data.imageKey is string && data.imageKey.size() <= 200
+        && data.sortOrder is number
+        && data.isActive is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'brandTagline', 'heroHeadline', 'heroSubheading', 'introHeading',
+          'introBody', 'ctaHeadline', 'ctaSubtext', 'showroomAddress',
+          'cityRegion', 'phoneDisplay', 'whatsappNumber', 'emailAddress',
+          'openingHours', 'googleMapsUrl', 'instagramUrl', 'facebookUrl', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'brandTagline', 'heroHeadline', 'heroSubheading', 'introHeading',
+          'introBody', 'ctaHeadline', 'ctaSubtext', 'showroomAddress',
+          'cityRegion', 'phoneDisplay', 'whatsappNumber', 'emailAddress',
+          'openingHours', 'googleMapsUrl', 'instagramUrl', 'facebookUrl', 'updatedAt'
+        ])
+        && data.brandTagline is string && data.brandTagline.size() <= 160
+        && data.heroHeadline is string && data.heroHeadline.size() <= 160
+        && data.heroSubheading is string && data.heroSubheading.size() <= 400
+        && data.introHeading is string && data.introHeading.size() <= 160
+        && data.introBody is string && data.introBody.size() <= 1000
+        && data.ctaHeadline is string && data.ctaHeadline.size() <= 160
+        && data.ctaSubtext is string && data.ctaSubtext.size() <= 400
+        && data.showroomAddress is string && data.showroomAddress.size() <= 300
+        && data.cityRegion is string && data.cityRegion.size() <= 120
+        && data.phoneDisplay is string && data.phoneDisplay.size() <= 40
+        && data.whatsappNumber is string && data.whatsappNumber.size() <= 24
+        && data.emailAddress is string && data.emailAddress.size() <= 120
+        && data.openingHours is string && data.openingHours.size() <= 160
+        && data.googleMapsUrl is string && data.googleMapsUrl.size() <= 400
+        && data.instagramUrl is string && data.instagramUrl.size() <= 300
+        && data.facebookUrl is string && data.facebookUrl.size() <= 300
+        && data.updatedAt is timestamp;
+    }
+
+    // ---------------------------------------------------------
+    // Collection Rules
+    // ---------------------------------------------------------
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isAdmin() || (isSignedIn() && request.auth.uid == adminId));
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId)
+        && isBootstrappedOwner()
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(adminId)
+        && isBootstrappedOwner()
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(adminId) && isBootstrappedOwner();
+    }
+
+    match /enquiries/{enquiryId} {
+      // Strictly protect all customer PII from public or non-admin access
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(enquiryId)
+        && isValidEnquiry(incoming())
+        && incoming().status == 'New'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(enquiryId)
+        && isAdmin()
+        && isValidEnquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().submissionToken == existing().submissionToken
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'requirements', 'preferredDate', 'budget', 'kitchenType', 'updatedAt']))
+        );
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if true;
+      allow create: if isValidId(projectId)
+        && isAdmin()
+        && isValidProject(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId)
+        && isAdmin()
+        && isValidProject(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'kitchenType', 'designStyle', 'location',
+          'materials', 'description', 'imageUrls', 'featured', 'updatedAt'
+        ]);
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    match /projectMedia/{mediaId} {
+      allow get: if isValidId(mediaId);
+      allow list: if isAdmin();
+      allow create: if isValidId(mediaId)
+        && isAdmin()
+        && isValidProjectMedia(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(mediaId) && isAdmin();
+    }
+
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isValidId(testimonialId)
+        && isAdmin()
+        && isValidTestimonial(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(testimonialId)
+        && isAdmin()
+        && isValidTestimonial(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'customerName', 'location', 'projectType', 'quote',
+          'photoUrl', 'published', 'updatedAt'
+        ]);
+      allow delete: if isValidId(testimonialId) && isAdmin();
+    }
+
+    match /kitchenCategories/{categoryId} {
+      allow get: if isValidId(categoryId) && (existing().isActive == true || isAdmin());
+      allow list: if resource.data.isActive == true || isAdmin();
+      allow create: if isValidId(categoryId)
+        && isAdmin()
+        && isValidKitchenCategory(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(categoryId)
+        && isAdmin()
+        && isValidKitchenCategory(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'slug', 'shortDescription', 'fullDescription',
+          'dimensionsNote', 'imageKey', 'sortOrder', 'isActive', 'updatedAt'
+        ]);
+      allow delete: if isValidId(categoryId) && isAdmin();
+    }
+
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if isAdmin();
+      allow create: if isValidId(settingId)
+        && settingId == 'main'
+        && isAdmin()
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId)
+        && settingId == 'main'
+        && isAdmin()
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandTagline', 'heroHeadline', 'heroSubheading', 'introHeading',
+          'introBody', 'ctaHeadline', 'ctaSubtext', 'showroomAddress',
+          'cityRegion', 'phoneDisplay', 'whatsappNumber', 'emailAddress',
+          'openingHours', 'googleMapsUrl', 'instagramUrl', 'facebookUrl', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}

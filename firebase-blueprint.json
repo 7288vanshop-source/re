@@ -1,0 +1,450 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized showroom administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer consultation enquiry submitted via the website.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[+0-9\\s\\-()]{8,20}$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "kitchenType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "budget": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "preferredDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+        },
+        "requirements": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "New",
+            "Contacted",
+            "Consultation Scheduled",
+            "Quotation Sent",
+            "Converted",
+            "Closed"
+          ]
+        },
+        "submissionToken": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerName",
+        "phone",
+        "email",
+        "city",
+        "kitchenType",
+        "budget",
+        "preferredDate",
+        "requirements",
+        "status",
+        "submissionToken",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Genuine completed showroom or residential modular kitchen project.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "kitchenType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "designStyle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "materials": {
+          "type": "array",
+          "description": "List of verified materials used in the project (max 10)."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "List of verified showroom image URLs or media references (max 6)."
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "kitchenType",
+        "designStyle",
+        "location",
+        "materials",
+        "description",
+        "imageUrls",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectMedia": {
+      "title": "ProjectMedia",
+      "description": "Compressed authentic project photograph uploaded by an administrator.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/webp", "image/png"]
+        },
+        "dataUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "uploadedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "projectId",
+        "fileName",
+        "mimeType",
+        "dataUrl",
+        "uploadedBy",
+        "createdAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified customer testimonial curated by the administrator.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "projectType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerName",
+        "location",
+        "projectType",
+        "quote",
+        "photoUrl",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "KitchenCategory": {
+      "title": "KitchenCategory",
+      "description": "Kitchen layout and style collection managed from the admin console.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 260
+        },
+        "fullDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "dimensionsNote": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "shortDescription",
+        "fullDescription",
+        "dimensionsNote",
+        "imageKey",
+        "sortOrder",
+        "isActive",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Editable showroom copy, contact details, WhatsApp configuration, and social URLs.",
+      "type": "object",
+      "properties": {
+        "brandTagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "heroHeadline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "heroSubheading": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "introHeading": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "introBody": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "ctaHeadline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "ctaSubtext": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "showroomAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "cityRegion": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phoneDisplay": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "emailAddress": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "openingHours": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "brandTagline",
+        "heroHeadline",
+        "heroSubheading",
+        "introHeading",
+        "introBody",
+        "ctaHeadline",
+        "ctaSubtext",
+        "showroomAddress",
+        "cityRegion",
+        "phoneDisplay",
+        "whatsappNumber",
+        "emailAddress",
+        "openingHours",
+        "googleMapsUrl",
+        "instagramUrl",
+        "facebookUrl",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": "AdminUser",
+      "description": "Registry of verified showroom administrator UIDs."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": "Enquiry",
+      "description": "Private customer consultation enquiries; writable on creation by visitors, readable and manageable strictly by admins."
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Verified residential and showroom projects curated by admins."
+    },
+    "/projectMedia/{mediaId}": {
+      "schema": "ProjectMedia",
+      "description": "Compressed authentic showroom project photography uploaded by admins."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": "Testimonial",
+      "description": "Customer testimonials added and published by admins."
+    },
+    "/kitchenCategories/{categoryId}": {
+      "schema": "KitchenCategory",
+      "description": "Editable kitchen layout and style categories."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": "SiteSettings",
+      "description": "Editable showroom contact and editorial content configuration."
+    }
+  }
+}
